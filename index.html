@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Healthy Living Tips</title>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      padding: 20px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .high-contrast {
+      background-color: black;
+      color: yellow;
+    }
+
+    #extraContent {
+      display: none;
+      padding: 15px;
+      margin-top: 10px;
+      background-color: #f2f2f2;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Healthy Living Tips</h1>
+  <p>This page shares a few simple ideas for staying healthy every day.</p>
+
+  <button id="increaseBtn">Increase Text Size</button>
+  <button id="contrastBtn">Toggle High Contrast</button>
+  <button id="printBtn">Print Page</button>
+  <button id="toggleMenu">Show/Hide Healthy Tips</button>
+
+  <div id="extraContent">
+    <p>Drink more water throughout the day.</p>
+    <p>Try to get at least 7 to 8 hours of sleep each night.</p>
+    <p>Take short walks to stay active and reduce stress.</p>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+
+      let currentSize = 16;
+
+      $("#increaseBtn").click(function(){
+        currentSize += 2;
+        $("body").css("font-size", currentSize + "px");
+      });
+
+      $("#contrastBtn").click(function(){
+        $("body").toggleClass("high-contrast");
+      });
+
+      $("#printBtn").click(function(){
+        window.print();
+      });
+
+      $("#toggleMenu").click(function(){
+        $("#extraContent").slideToggle();
+      });
+
+    });
+  </script>
+
+</body>
+</html>
